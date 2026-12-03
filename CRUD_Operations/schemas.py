@@ -1,7 +1,7 @@
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 from typing import Optional
-from datetime import date
+from datetime import date,datetime
 
 
 #1. Create Car
@@ -98,3 +98,84 @@ class BookingResponse(BaseModel):
     status: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# Defines rental creation request structure
+class RentalCreate(BaseModel):
+    booking_id: int
+
+
+# Defines rental return request structure
+class RentalReturn(BaseModel):
+    actual_return_date: datetime
+
+
+# Defines rental response structure
+class RentalResponse(BaseModel):
+    id: int
+    booking_id: int
+    pickup_date: Optional[datetime] = None
+    expected_return_date: datetime
+    actual_return_date: Optional[datetime] = None
+    status: str
+    additional_charges: float
+
+    # Allows SQLAlchemy model objects to be converted into response data
+    model_config = ConfigDict(from_attributes=True)
+
+
+# Defines payment creation request structure
+class PaymentCreate(BaseModel):
+    booking_id: int
+    payment_method: str
+
+
+# Defines payment status update request structure
+class PaymentUpdate(BaseModel):
+    payment_status: str
+
+
+# Defines payment response structure
+class PaymentResponse(BaseModel):
+    id: int
+    booking_id: int
+    amount: float
+    payment_method: str
+    payment_status: str
+    transaction_id: Optional[str] = None
+    payment_date: Optional[datetime] = None
+
+    # Allows SQLAlchemy model objects to be converted into response data
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+# Defines user registration request structure
+class UserCreate(BaseModel):
+    name: str
+    email: EmailStr
+    password: str
+
+
+# Defines user login request structure
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+# Defines user response structure
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+    role: str
+    is_active: bool
+
+    # Converts SQLAlchemy model objects into response data
+    model_config = ConfigDict(from_attributes=True)
+
+
+# Defines JWT token response structure
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str

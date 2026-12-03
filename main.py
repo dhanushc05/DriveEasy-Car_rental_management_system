@@ -3,7 +3,7 @@ from fastapi import FastAPI
 
 from CRUD_Operations.database import engine, Base
 from CRUD_Operations import models
-from CRUD_Operations.routes import car_routes,customer_routes,booking_routes
+from CRUD_Operations.routes import car_routes,customer_routes,booking_routes,rental_routes, payment_routes, auth_routes, dashboard_routes
 
 
 # Create database tables automatically
@@ -22,6 +22,10 @@ app = FastAPI(
 app.include_router(car_routes.router)
 app.include_router(customer_routes.router)
 app.include_router(booking_routes.router)
+app.include_router(rental_routes.router)
+app.include_router(payment_routes.router)
+app.include_router(auth_routes.router)
+app.include_router(dashboard_routes.router)
 
 
 # Home API

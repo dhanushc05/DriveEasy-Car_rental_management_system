@@ -9,7 +9,8 @@ from CRUD_Operations.schemas import (
     CustomerUpdate,
     CustomerResponse
 )
-
+from CRUD_Operations.models import Customer, User
+from CRUD_Operations.utils.auth_dependencies import get_current_admin
 
 # Customer Management API router
 router = APIRouter(
@@ -21,6 +22,7 @@ router = APIRouter(
 # CREATE CUSTOMER
 @router.post("/", response_model=CustomerResponse, status_code=201)
 def create_customer(customer: CustomerCreate, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     new_customer = Customer(**customer.model_dump())
 
@@ -42,6 +44,7 @@ def create_customer(customer: CustomerCreate, db: Session = Depends(get_db)):
 # GET ALL CUSTOMERS
 @router.get("/", response_model=list[CustomerResponse])
 def get_all_customers(db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     return db.query(Customer).all()
 
@@ -49,6 +52,7 @@ def get_all_customers(db: Session = Depends(get_db)):
 # GET CUSTOMER BY ID
 @router.get("/{customer_id}", response_model=CustomerResponse)
 def get_customer(customer_id: int, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     customer = db.query(Customer).filter(
         Customer.id == customer_id
@@ -68,7 +72,8 @@ def get_customer(customer_id: int, db: Session = Depends(get_db)):
 def update_customer(
     customer_id: int,
     customer_data: CustomerUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(get_current_admin)
 ):
 
     customer = db.query(Customer).filter(
@@ -105,6 +110,7 @@ def update_customer(
 
 @router.delete("/{customer_id}")
 def delete_customer(customer_id: int, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     customer = db.query(Customer).filter(
         Customer.id == customer_id

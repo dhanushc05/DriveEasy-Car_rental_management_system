@@ -10,6 +10,8 @@ from CRUD_Operations.schemas import (
     BookingUpdate,
     BookingResponse
 )
+from CRUD_Operations.models import User
+from CRUD_Operations.utils.auth_dependencies import get_current_admin
 
 router = APIRouter(
     prefix="/bookings",
@@ -37,6 +39,7 @@ def check_availability(db, car_id, start_date, end_date, booking_id=None):
 # CREATE BOOKING
 @router.post("/", response_model=BookingResponse, status_code=201)
 def create_booking(booking: BookingCreate, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     if booking.start_date >= booking.end_date:
         raise HTTPException(
@@ -95,6 +98,7 @@ def create_booking(booking: BookingCreate, db: Session = Depends(get_db)):
 # GET ALL BOOKINGS
 @router.get("/", response_model=list[BookingResponse])
 def get_all_bookings(db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     return db.query(Booking).all()
 
@@ -102,6 +106,7 @@ def get_all_bookings(db: Session = Depends(get_db)):
 # GET BOOKING BY ID
 @router.get("/{booking_id}", response_model=BookingResponse)
 def get_booking(booking_id: int, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     booking = db.query(Booking).filter(
         Booking.id == booking_id
@@ -121,7 +126,8 @@ def get_booking(booking_id: int, db: Session = Depends(get_db)):
 def update_booking(
     booking_id: int,
     booking_data: BookingUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(get_current_admin)
 ):
 
     booking = db.query(Booking).filter(
@@ -189,6 +195,7 @@ def update_booking(
 # CANCEL BOOKING
 @router.put("/{booking_id}/cancel")
 def cancel_booking(booking_id: int, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     booking = db.query(Booking).filter(
         Booking.id == booking_id
@@ -210,6 +217,7 @@ def cancel_booking(booking_id: int, db: Session = Depends(get_db)):
 
 @router.delete("/{booking_id}")
 def delete_booking(booking_id: int, db: Session = Depends(get_db)):
+    current_admin: User = Depends(get_current_admin)
 
     booking = db.query(Booking).filter(
         Booking.id == booking_id
