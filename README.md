@@ -147,18 +147,11 @@ GitHub: https://github.com/dhanushc05
 
 ⭐ If you find this project useful, feel free to explore the repository!
 
-![Login Page](CRUD_Operations/frontend/screenshots/login.png)
-
-![Dashboard](CRUD_Operations/frontend/screenshots/dashboard.png)
-
-![Cars](CRUD_Operations/frontend/screenshots/cars.png)
-
-![Customers](CRUD_Operations/frontend/screenshots/customers.png)
-
-![Bookings](CRUD_Operations/frontend/screenshots/bookings.png)
-
-![Rentals](CRUD_Operations/frontend/screenshots/rentals.png)
-
-![Payments](CRUD_Operations/frontend/screenshots/payments.png)
-
-![Reports](CRUD_Operations/frontend/screenshots/reports.png)
+![Login](CRUD_Operations/frontend/screenshots/login.png.png)
+![Dashboard](CRUD_Operations/frontend/screenshots/dashboard.png.png)
+![Cars](CRUD_Operations/frontend/screenshots/carlist.png.png)
+![Customers](CRUD_Operations/frontend/screenshots/customers.png.png)
+![Bookings](CRUD_Operations/frontend/screenshots/bookings.png.png)
+![Rentals](CRUD_Operations/frontend/screenshots/rentals.png.png)
+![Payments](CRUD_Operations/frontend/screenshots/payments.png.png)
+![Reports](CRUD_Operations/frontend/screenshots/reports.png.png)
