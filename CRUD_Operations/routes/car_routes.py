@@ -24,9 +24,11 @@ router = APIRouter(
 
 # 1. CREATE CAR
 @router.post("/", response_model=CarResponse, status_code=201)
-def create_car(car: CarCreate, db: Session = Depends(get_db)):
+def create_car(
+    car: CarCreate,
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
-
+    ):
     new_car = Car(
         brand=car.brand,
         model=car.model,
@@ -112,14 +114,16 @@ def update_car(
 # 5. DELETE CAR
 
 @router.delete("/{car_id}")
-def delete_car(car_id: int, db: Session = Depends(get_db)):
+def delete_car(
+    car_id: int,
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
+):
+
     car = db.query(Car).filter(Car.id == car_id).first()
-    
 
     if not car:
         raise HTTPException(status_code=404, detail="Car not found")
-
     try:
         db.delete(car)
         db.commit()

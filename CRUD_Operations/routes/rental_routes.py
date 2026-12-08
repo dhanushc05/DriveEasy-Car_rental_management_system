@@ -6,21 +6,24 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from CRUD_Operations.database import get_db
-from CRUD_Operations.models import Rental, Booking, Car
+from CRUD_Operations.models import Rental, Booking, Car, User
 from CRUD_Operations.schemas import RentalCreate, RentalReturn, RentalResponse
-from CRUD_Operations.models import User
 from CRUD_Operations.utils.auth_dependencies import get_current_admin
 
 
-# Defines rental management API routes
-router = APIRouter(prefix="/rentals", tags=["Rental Management"])
+router = APIRouter(
+    prefix="/rentals",
+    tags=["Rental Management"]
+)
 
 
-# Starts a rental using an existing booking
+# Start a rental
 @router.post("/start", response_model=RentalResponse)
-def start_rental(rental: RentalCreate, db: Session = Depends(get_db)):
+def start_rental(
+    rental: RentalCreate,
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
-
+):
     booking = db.query(Booking).filter(
         Booking.id == rental.booking_id
     ).first()
@@ -62,19 +65,22 @@ def start_rental(rental: RentalCreate, db: Session = Depends(get_db)):
     return new_rental
 
 
-# Retrieves all rental records
+# Get all rentals
 @router.get("/", response_model=list[RentalResponse])
-def get_all_rentals(db: Session = Depends(get_db)):
+def get_all_rentals(
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
-
+):
     return db.query(Rental).all()
 
 
-# Retrieves a rental using its ID
+# Get rental by ID
 @router.get("/{rental_id}", response_model=RentalResponse)
-def get_rental_by_id(rental_id: int, db: Session = Depends(get_db)):
+def get_rental_by_id(
+    rental_id: int,
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
-
+):
     rental = db.query(Rental).filter(
         Rental.id == rental_id
     ).first()
@@ -85,7 +91,7 @@ def get_rental_by_id(rental_id: int, db: Session = Depends(get_db)):
     return rental
 
 
-# Records car return and calculates late charges
+# Return a rental
 @router.put("/{rental_id}/return", response_model=RentalResponse)
 def return_rental(
     rental_id: int,
@@ -93,7 +99,6 @@ def return_rental(
     db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
 ):
-
     rental = db.query(Rental).filter(
         Rental.id == rental_id
     ).first()
@@ -122,7 +127,6 @@ def return_rental(
 
         late_days = ceil(late_seconds / 86400)
 
-    # Uses the daily rental price as the late fee per day
     rental.additional_charges = late_days * car.price_per_day
 
     rental.actual_return_date = rental_data.actual_return_date

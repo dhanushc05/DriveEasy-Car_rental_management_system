@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy | Rental Management</title>
+    <link rel="stylesheet" href="rentals.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Rental Management</h1>
+
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+
+        <p>Manage vehicle rentals and returns</p>
+
+        <h2>Rental List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Start Date</th>
+                    <th>Return Date</th>
+                    <th>Late Fee</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="rentalTable"></tbody>
+        </table>
+
+    </div>
+
+    <script src="rentals.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+</html>

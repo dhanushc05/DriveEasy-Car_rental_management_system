@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy | Payment Management</title>
+    <link rel="stylesheet" href="payments.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Payment Management</h1>
+
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+
+        <p>View and manage customer payments</p>
+
+        <h2>Payment List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Payment Status</th>
+                    <th>Payment Updates</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentTable"></tbody>
+        </table>
+
+    </div>
+
+    <script src="payments.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+</html>

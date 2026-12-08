@@ -38,6 +38,15 @@ def get_dashboard_summary(
     ).all()
 
     total_revenue = sum(payment.amount for payment in paid_payments)
+    total_payments = db.query(Payment).count()
+
+    paid_payment_count = db.query(Payment).filter(
+            Payment.payment_status == "Paid"
+        ).count()
+
+    pending_payment_count = db.query(Payment).filter(
+            Payment.payment_status == "Pending"
+        ).count()
 
     return {
         "total_cars": total_cars,
@@ -46,7 +55,10 @@ def get_dashboard_summary(
         "total_customers": total_customers,
         "total_bookings": total_bookings,
         "total_rentals": total_rentals,
-        "total_revenue": total_revenue
+        "total_revenue": total_revenue,
+        "total_payments": total_payments,
+        "paid_payments": paid_payment_count,
+        "pending_payments": pending_payment_count,
     }
 
 # Retrieves booking statistics by status
@@ -125,3 +137,25 @@ def get_car_availability_report(
         "rented_cars": rented_cars,
         "maintenance_cars": maintenance_cars
     }
+
+# Retrieves the 5 most recent payments
+@router.get("/recent-payments")
+def get_recent_payments(
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(get_current_admin)
+):
+    recent_payments = db.query(Payment).order_by(
+        Payment.id.desc()
+    ).limit(5).all()
+
+    return [
+        {
+            "id": payment.id,
+            "booking_id": payment.booking_id,
+            "amount": payment.amount,
+            "payment_method": payment.payment_method,
+            "payment_status": payment.payment_status,
+            "payment_date": payment.payment_date
+        }
+        for payment in recent_payments
+    ]

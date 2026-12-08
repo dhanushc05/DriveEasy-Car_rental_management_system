@@ -16,8 +16,11 @@ router = APIRouter(prefix="/payments", tags=["Payment Management"])
 
 # Creates a payment for an existing booking
 @router.post("/", response_model=PaymentResponse)
-def create_payment(payment: PaymentCreate, db: Session = Depends(get_db)):
+def create_payment(
+    payment: PaymentCreate,
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
+):
 
     booking = db.query(Booking).filter(
         Booking.id == payment.booking_id
@@ -61,11 +64,11 @@ def create_payment(payment: PaymentCreate, db: Session = Depends(get_db)):
 
 # Retrieves all payment records
 @router.get("/", response_model=list[PaymentResponse])
-def get_all_payments(db: Session = Depends(get_db)):
+def get_all_payments(
+    db: Session = Depends(get_db),
     current_admin: User = Depends(get_current_admin)
-
+):
     return db.query(Payment).all()
-
 
 # Retrieves a payment using its ID
 @router.get("/{payment_id}", response_model=PaymentResponse)

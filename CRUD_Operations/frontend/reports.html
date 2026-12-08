@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy | Reports</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>DriveEasy</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cars.html">Cars</a>
+        <a href="customers.html">Customers</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="payments.html">Payments</a>
+        <a href="reports.html" class="active">Reports</a>
+
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Reports Management</h1>
+
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+
+        <p>DriveEasy Business Reports</p>
+
+        <section class="report-section">
+            <h2>Booking Report</h2>
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Total Bookings</h3>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Confirmed Bookings</h3>
+                    <h2 id="confirmedBookings">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Cancelled Bookings</h3>
+                    <h2 id="cancelledBookings">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Completed Bookings</h3>
+                    <h2 id="completedBookings">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="report-section">
+            <h2>Revenue Report</h2>
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Total Revenue</h3>
+                    <h2 id="totalRevenue">₹0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Paid Payments</h3>
+                    <h2 id="totalPaidPayments">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Pending Payments</h3>
+                    <h2 id="totalPendingPayments">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="report-section">
+            <h2>Car Availability Report</h2>
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Available Cars</h3>
+                    <h2 id="availableCars">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Rented Cars</h3>
+                    <h2 id="rentedCars">0</h2>
+                </div>
+                <div class="report-card">
+                    <h3>Maintenance Cars</h3>
+                    <h2 id="maintenanceCars">0</h2>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="reports.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+</html>

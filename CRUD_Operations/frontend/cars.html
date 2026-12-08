@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy | Car Management</title>
+    <link rel="stylesheet" href="cars.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Car Management</h1>
+
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+
+        <button onclick="showForm()">+ Add New Car</button>
+
+        <p>Manage your rental cars</p>
+
+        <div id="carForm" style="display:none;">
+            <h2>Add Car</h2>
+
+            <input id="brand" placeholder="Brand">
+            <input id="model" placeholder="Model">
+            <input id="year" type="number" placeholder="Year">
+            <input id="registration_number" placeholder="Registration Number">
+            <input id="price_per_day" type="number" placeholder="Price Per Day">
+
+            <button onclick="addCar()">Save Car</button>
+        </div>
+
+        <h2>Car List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>Registration</th>
+                    <th>Price / Day</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="carTable"></tbody>
+        </table>
+
+    </div>
+
+    <script src="cars.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+</html>
