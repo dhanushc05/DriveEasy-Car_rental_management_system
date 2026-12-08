@@ -1,60 +1,148 @@
-# DriveEasy – Car Rental Management System
+# 🚗 DriveEasy – Car Rental Management System
 
-## Project Overview
-DriveEasy is a Car Rental Management System developed using Python, FastAPI, SQLAlchemy, and MySQL.
+## 📌 Project Overview
 
-It provides APIs to manage cars, customers, bookings, rentals, payments, authentication, and dashboard reports.
+DriveEasy is a Car Rental Management System developed using **Python, FastAPI, SQLAlchemy, MySQL, HTML, CSS, and JavaScript**.
 
-## Technologies Used
+The application helps manage car rentals through a web-based interface and REST APIs. It provides functionality for managing cars, customers, bookings, rentals, payments, user authentication, and dashboard reports.
+
+## 🛠️ Technologies Used
+
+### Backend
 - Python
 - FastAPI
 - SQLAlchemy
 - MySQL
 - Pydantic
 - JWT Authentication
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Tools
+- Visual Studio Code
+- MySQL Workbench
 - Postman
+- Swagger UI
+- Git and GitHub
 
-## Main Modules
-1. Car Management
-2. Customer Management
-3. Booking Management
-4. Rental Management
-5. Payment Management
-6. Authentication and Authorization
-7. Dashboard and Reports
+## 📂 Main Modules
 
-## Features
-- CRUD operations
-- JWT-based authentication
-- Admin role-based access control
-- Booking date validation
-- Rental return and late-charge calculation
-- Payment status management
-- Dashboard statistics
-- Booking and revenue reports
-- Car availability reports
+1. **Car Management** – Add, view, update, and delete cars.
+2. **Customer Management** – Manage customer information.
+3. **Booking Management** – Manage bookings and validate booking dates.
+4. **Rental Management** – Start rentals, process returns, and calculate late charges.
+5. **Payment Management** – Manage payment records and payment statuses.
+6. **Authentication and Authorization** – Secure login using JWT and Admin role-based access.
+7. **Dashboard and Reports** – View system statistics, booking reports, revenue reports, and car availability.
 
-## Installation
+## ✨ Key Features
 
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install dependencies:
+- Complete CRUD operations.
+- JWT-based user authentication.
+- Role-based access control for Admin users.
+- Booking date validation and availability checking.
+- Rental return management.
+- Automatic late-charge calculation.
+- Payment status management.
+- Dashboard statistics and recent payment details.
+- Booking reports.
+- Revenue reports.
+- Car availability reports.
+- Frontend integration with FastAPI APIs.
 
-   `pip install -r requirements.txt`
+## ⚙️ Installation and Setup
 
-4. Configure the `.env` file with your MySQL database credentials.
-5. Run the application:
+### 1. Clone the Repository
 
-   `python -m uvicorn main:app --reload`
+```bash
+git clone https://github.com/dhanushc05/DriveEasy-Car_rental_management_system.git
+```
 
-## API Documentation
+### 2. Navigate to the Project Folder
 
-After starting the server, open:
+```bash
+cd DriveEasy-Car_rental_management_system
+```
 
-`http://127.0.0.1:8000/docs`
+### 3. Create a Virtual Environment
 
-## Database
-MySQL database: `CRMS`
+```bash
+python -m venv drive_easy
+```
 
-## Project Status
-Backend development and initial API testing completed.
+### 4. Activate the Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+.\drive_easy\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure Environment Variables
+
+Create a `.env` file in the project root directory and configure your MySQL database connection and authentication settings.
+
+**Note:** Do not upload your `.env` file or secret credentials to GitHub.
+
+### 7. Run the Application
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+## 🌐 API Documentation
+
+Once the FastAPI server is running, access Swagger UI:
+
+http://127.0.0.1:8000/docs
+
+Alternative API documentation:
+
+http://127.0.0.1:8000/redoc
+
+## 🗄️ Database
+
+- Database: MySQL
+- Database Name: `CRMS`
+- ORM: SQLAlchemy
+
+## 📁 Frontend
+
+The frontend is developed using HTML, CSS, and JavaScript.
+
+It provides interfaces for:
+- Login
+- Dashboard
+- Cars
+- Customers
+- Bookings
+- Rentals
+- Payments
+- Reports
+
+## 🧪 Testing
+
+The backend API functionality has been tested using Postman and automated tests using Pytest.
+
+## 🚀 Project Status
+
+Backend development, frontend integration, and initial API testing completed.
+
+## 👨‍💻 Developer
+
+**Dhanush Chandrasekar**
+
+GitHub: https://github.com/dhanushc05
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository!
