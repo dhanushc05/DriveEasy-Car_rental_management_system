@@ -8,7 +8,7 @@ class Car(Base):
 
     __tablename__ = "cars"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, index=True)
 
     brand = Column(String(100), nullable=False)
 
@@ -29,12 +29,13 @@ class Car(Base):
         default="Available",
         nullable=False
     )
+    image_url = Column(String(255), nullable=True)
 
 
 class Customer(Base):
     __tablename__ = "customers"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), nullable=False)
     email = Column(String(100), unique=True, nullable=False)
     phone = Column(String(15), unique=True, nullable=False)
@@ -46,9 +47,9 @@ class Customer(Base):
 class Booking(Base):
     __tablename__ = "bookings"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    car_id = Column(Integer, ForeignKey("cars.id"), nullable=False)
-    customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False)
+    id = Column(Integer, primary_key=True, index=True)
+    car_id = Column(Integer, nullable=False)
+    customer_id = Column(Integer, nullable=False)
     start_date = Column(Date, nullable=False)
     end_date = Column(Date, nullable=False)
     total_amount = Column(Float, nullable=False)
@@ -59,8 +60,8 @@ class Booking(Base):
 class Rental(Base):
     __tablename__ = "rentals"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    booking_id = Column(Integer, ForeignKey("bookings.id"), nullable=False, unique=True)
+    id = Column(Integer, primary_key=True, index=True)
+    booking_id = Column(Integer, nullable=False, unique=True)
 
     pickup_date = Column(DateTime, nullable=True)
     expected_return_date = Column(DateTime, nullable=False)
@@ -75,8 +76,8 @@ class Rental(Base):
 class Payment(Base):
     __tablename__ = "payments"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    booking_id = Column(Integer, ForeignKey("bookings.id"), nullable=False)
+    id = Column(Integer, primary_key=True, index=True)
+    booking_id = Column(Integer, nullable=False)
 
     amount = Column(Float, nullable=False)
     payment_method = Column(String(50), nullable=False)
@@ -91,7 +92,7 @@ class Payment(Base):
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), nullable=False)
     email = Column(String(100), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)

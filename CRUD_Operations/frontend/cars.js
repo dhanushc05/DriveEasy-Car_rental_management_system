@@ -7,12 +7,14 @@ if (!token) {
     window.location.href = "index.html";
 }
 
-// Show Add Car form
+
+// Show Add Car Form
 function showForm() {
     document.getElementById("carForm").style.display = "block";
 }
 
-// Load all cars
+
+// Load All Cars
 async function loadCars() {
     try {
         const response = await fetch(`${API_URL}/cars/`);
@@ -26,39 +28,70 @@ async function loadCars() {
         const table = document.getElementById("carTable");
         table.innerHTML = "";
 
-        cars.forEach(car => {
-            const row = document.createElement("tr");
+        
+cars.forEach(car => {
 
-            const values = [
-                car.id,
-                car.brand,
-                car.model,
-                car.year,
-                car.registration_number,
-                "₹" + car.price_per_day,
-                car.status
-            ];
+    const row = document.createElement("tr");
 
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value ?? "";
-                row.appendChild(cell);
-            });
+    // 1. Car ID
+    const idCell = document.createElement("td");
+    idCell.textContent = car.id;
+    row.appendChild(idCell);
 
-            const actionCell = document.createElement("td");
-            actionCell.textContent = "Manage";
-            row.appendChild(actionCell);
+    // 2. Car Image
+    const imageCell = document.createElement("td");
 
-            table.appendChild(row);
-        });
+    if (car.image_url) {
+        const image = document.createElement("img");
+
+        image.src = `${API_URL}${car.image_url}`;
+        image.alt = `${car.brand} ${car.model}`;
+        image.style.width = "100px";
+        image.style.height = "65px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "8px";
+
+        imageCell.appendChild(image);
+    } else {
+        imageCell.textContent = "No Image";
+    }
+
+    row.appendChild(imageCell);
+
+    // 3. Remaining Car Details
+    const values = [
+        car.brand,
+        car.model,
+        car.year,
+        car.registration_number,
+        "₹" + car.price_per_day,
+        car.status
+    ];
+
+    values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        row.appendChild(cell);
+    });
+
+    // 4. Action
+    const actionCell = document.createElement("td");
+    actionCell.textContent = "Manage";
+    row.appendChild(actionCell);
+
+    table.appendChild(row);
+});
+
 
     } catch (error) {
         alert(error.message);
     }
 }
 
-// Add new car
+
+// Add Car and Upload Image
 async function addCar() {
+
     const carData = {
         brand: document.getElementById("brand").value,
         model: document.getElementById("model").value,
@@ -67,7 +100,11 @@ async function addCar() {
         price_per_day: Number(document.getElementById("price_per_day").value)
     };
 
+    const imageFile = document.getElementById("carImage").files[0];
+
     try {
+
+        // Step 1: Create Car
         const response = await fetch(`${API_URL}/cars/`, {
             method: "POST",
             headers: {
@@ -84,17 +121,56 @@ async function addCar() {
             return;
         }
 
+        // Step 2: Upload Car Image
+        if (imageFile) {
+
+            const formData = new FormData();
+            formData.append("file", imageFile);
+
+            const imageResponse = await fetch(
+                `${API_URL}/cars/${data.id}/image`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: formData
+                }
+            );
+
+            const imageData = await imageResponse.json();
+
+            if (!imageResponse.ok) {
+                alert(
+                    "Car added successfully, but image upload failed: " +
+                    (imageData.detail || "Unknown error")
+                );
+
+                await loadCars();
+                return;
+            }
+        }
+
         alert("Car added successfully!");
 
-        document.getElementById("carForm").reset();
+        // Clear input fields
+        document.getElementById("brand").value = "";
+        document.getElementById("model").value = "";
+        document.getElementById("year").value = "";
+        document.getElementById("registration_number").value = "";
+        document.getElementById("price_per_day").value = "";
+        document.getElementById("carImage").value = "";
+
         document.getElementById("carForm").style.display = "none";
 
+        // Refresh car list
         loadCars();
 
     } catch (error) {
         alert("Cannot connect to server");
     }
 }
+
 
 // Load cars when page opens
 loadCars();

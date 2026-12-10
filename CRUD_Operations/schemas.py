@@ -35,7 +35,7 @@ class CarResponse(BaseModel):
     registration_number: str
     price_per_day: float
     status: str
-
+    image_url: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
 
 

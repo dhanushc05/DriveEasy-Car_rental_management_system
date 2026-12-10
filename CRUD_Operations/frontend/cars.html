@@ -21,17 +21,30 @@
 
         <p>Manage your rental cars</p>
 
+        
         <div id="carForm" style="display:none;">
             <h2>Add Car</h2>
 
             <input id="brand" placeholder="Brand">
+
             <input id="model" placeholder="Model">
+
             <input id="year" type="number" placeholder="Year">
+
             <input id="registration_number" placeholder="Registration Number">
+
             <input id="price_per_day" type="number" placeholder="Price Per Day">
+
+            <label for="carImage">Upload Car Picture:</label>
+            <input
+                id="carImage"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
 
             <button onclick="addCar()">Save Car</button>
         </div>
+
 
         <h2>Car List</h2>
 
@@ -39,6 +52,7 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>Image</th>
                     <th>Brand</th>
                     <th>Model</th>
                     <th>Year</th>
